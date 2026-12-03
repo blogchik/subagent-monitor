@@ -81,6 +81,15 @@ const done = (id: string, status: AgentInfo['status'] = 'completed'): AgentInfo 
   description: 'Find API endpoints',
   type: 'Explore',
   status,
+  kind: 'local_agent',
+  // The engine's task status has no waiting or idle: both are still running.
+  taskStatus: status === 'waiting' || status === 'idle' ? 'running' : status,
+  label: 'Find API endpoints',
+  startTime: 0,
+  cwd: '/',
+  tokenCount: 0,
+  tokenSamples: [],
+  hasRow: true,
 })
 
 // The "engine" beneath the plugin: each hook here is its answer.
